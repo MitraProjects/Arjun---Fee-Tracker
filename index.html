@@ -168,13 +168,16 @@
     titleBox.className = 'headerLeft';
     titleBox.appendChild(el('h2',{},["📒 Fee Tracker"]));
     titleBox.appendChild(el('div',{class:'muted'},["Monthly payments by subject"]));
+    // 👇 Dedication line
+    titleBox.appendChild(el('div',{class:'muted',style:"font-style:italic; margin-top:4px;"},["With love and gratitude to my Guru"]));
+    
     const emblemBox = el("div",{class:"headerCenter"},[ krishnaEmblem() ]);
     const tabs = el("div",{class:"headerRight row tabs"},[
       tabBtn("tracker","Tracker"), tabBtn("students","Students"), tabBtn("subjects","Subjects"), tabBtn("settings","Settings"),
       el("button",{class:"btn",onclick:()=>{authedUser=null; render();}},"Logout")
     ]);
     return el("div",{class:"card headerRow"},[titleBox, emblemBox, tabs]);
-  }
+}
   function tabBtn(id,label){
     const b= el("button",{class:"btn"+(currentTab===id?" active":""),onclick:()=>{currentTab=id; render();}},label);
     return b;
